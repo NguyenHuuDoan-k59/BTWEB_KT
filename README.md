@@ -1,6 +1,5 @@
 # BÀI TẬP LỚN - LẬP TRÌNH WEB
 
-## BTL_Web_NguyenHuuDoan
 
 **Đề tài:** Xây dựng hạ tầng máy chủ đa tên miền (Multi-domain Hosting) và tích hợp dịch vụ API RESTful bằng Docker, Nginx, Node-RED, Cloudflare Tunnel
 
@@ -121,6 +120,8 @@ Bật tính năng Windows Subsystem for Linux và Virtual Machine Platform
 
 Mở **Task Manager** → thẻ **Performance** → **CPU**, kiểm tra dòng **Virtualization: Enabled**.
 
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/5069c8c0-24d8-4dc1-84ff-4541488af30f" />
+
 Kiểm tra ảo hóa Virtualization Enabled trong Task Manager
 
 ### 1.3. Cài đặt WSL và Ubuntu 22.04
@@ -134,17 +135,19 @@ wsl --list --online
 wsl --install -d Ubuntu-22.04
 ```
 
-![Mở PowerShell bằng quyền Administrator](images/mo-powershell-admin.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/08b9132e-4c1b-4291-9316-6be469b2bd21" />
 
-![Cài đặt WSL và Ubuntu 22.04](images/cai-dat-wsl.png)
+Cài đặt WSL và Ubuntu 22.04
 
 ### 1.4. Tạo tài khoản người dùng Ubuntu
 
-Sau khi cài xong, Ubuntu tự mở cửa sổ terminal và yêu cầu tạo tài khoản. Nhập tên người dùng và mật khẩu (ví dụ tên người dùng: `doan`).
+Sau khi cài xong, Ubuntu tự mở cửa sổ terminal và yêu cầu tạo tài khoản. Nhập tên người dùng và mật khẩu (`doan`).
 
-![Tạo tài khoản người dùng cho Ubuntu trên WSL](images/tao-tai-khoan-ubuntu.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/446d1082-1d45-4536-8e77-79587062f507" />
 
-### 1.5. Kiểm tra phiên bản WSL và hệ điều hành
+Tạo tài khoản người dùng cho Ubuntu trên WSL
+
+### 1.5. Kiểm tra phiên bản WSL
 
 Trong PowerShell:
 
@@ -152,17 +155,11 @@ Trong PowerShell:
 wsl -l -v
 ```
 
-Trong terminal Ubuntu:
 
-```bash
-lsb_release -a
-uname -a
-whoami
-```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/bdfa9dba-5f7c-4f63-bc2c-0ad7b2802dbf" />
 
-![Kiểm tra danh sách WSL và phiên bản 2](images/kiem-tra-phien-ban-wsl.png)
 
-![Kiểm tra phiên bản hệ điều hành Ubuntu](images/kiem-tra-ubuntu.png)
+Kiểm tra phiên bản hệ điều hành Ubuntu
 
 ### 1.6. Bật systemd cho WSL (để Docker chạy như dịch vụ)
 
@@ -190,8 +187,9 @@ Mở lại Ubuntu và kiểm tra:
 ```bash
 systemctl is-system-running
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/607c909e-4a60-4388-b4a9-3dfc525861ac" />
 
-![Cấu hình systemd trong tệp wsl.conf](images/cau-hinh-systemd-wsl.png)
+Cấu hình systemd trong tệp wsl.conf
 
 ### 1.7. Cập nhật hệ thống Ubuntu
 
@@ -200,8 +198,9 @@ sudo apt update
 sudo apt upgrade -y
 sudo apt install -y ca-certificates curl gnupg lsb-release git nano
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/64fa9fc1-539a-4c99-9b52-c76ece69bd14" />
 
-![Cập nhật hệ thống Ubuntu bằng apt update và apt upgrade](images/cap-nhat-ubuntu.png)
+Cập nhật hệ thống Ubuntu bằng apt update và apt upgrade
 
 ---
 
@@ -213,16 +212,15 @@ sudo apt install -y ca-certificates curl gnupg lsb-release git nano
 sudo install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
-```
 
-```bash
 echo \
   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
   $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/9e5b45e5-01ce-46fb-adf2-513ce2844a9f" />
 
-![Thêm kho phần mềm chính thức của Docker](images/them-kho-docker.png)
+Thêm kho phần mềm chính thức của Docker
 
 ### 2.2. Cài đặt Docker Engine, Docker CLI và Docker Compose plugin
 
@@ -230,8 +228,9 @@ echo \
 sudo apt update
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/f6dc8b70-1e5a-4895-a4e6-2565655225b7" />
 
-![Cài đặt Docker Engine và Docker Compose](images/cai-dat-docker.png)
+Cài đặt Docker Engine và Docker Compose
 
 ### 2.3. Khởi động Docker và cho phép chạy không cần sudo
 
@@ -247,8 +246,9 @@ Nếu `systemctl` không hoạt động, có thể khởi động bằng lệnh:
 ```bash
 sudo service docker start
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/c372d002-8420-41d4-a156-add957b18dd2" />
 
-![Khởi động dịch vụ Docker và thêm người dùng vào nhóm docker](images/khoi-dong-docker.png)
+Khởi động dịch vụ Docker và thêm người dùng vào nhóm docker
 
 ### 2.4. Kiểm tra phiên bản và chạy thử container
 
@@ -258,9 +258,9 @@ docker compose version
 docker run hello-world
 ```
 
-![Kiểm tra phiên bản Docker và Docker Compose](images/kiem-tra-docker-version.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/2c5c28fb-549c-4973-916b-fa6a46568ae2" />
 
-![Chạy container hello-world thành công](images/docker-hello-world.png)
+Kiểm tra phiên bản Docker và Docker Compose và chạy container hello-world thành công
 
 ---
 
@@ -283,7 +283,9 @@ tree
 pwd
 ```
 
-![Tạo thư mục dự án BTL_Web_NguyenHuuDoan và cấu trúc thư mục](images/tao-thu-muc-du-an.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/305835a4-02f1-4371-bd54-ae6b319343e6" />
+
+Tạo thư mục dự án BTL_Web_NguyenHuuDoan và cấu trúc thư mục
 
 ---
 
@@ -293,21 +295,29 @@ pwd
 
 Đăng nhập https://dash.cloudflare.com → **Add a domain** → nhập `huudoank59kmt.id.vn` → chọn gói **Free**.
 
-![Thêm tên miền huudoank59kmt.id.vn vào Cloudflare](images/them-ten-mien-cloudflare.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/f47cd44c-dad2-408c-9b27-9ccc43a38710" />
+
+Thêm tên miền huudoank59kmt.id.vn vào Cloudflare
 
 ### 4.2. Đổi Nameserver tại nhà cung cấp tên miền
 
 Cloudflare cung cấp hai nameserver (ví dụ `xxx.ns.cloudflare.com`). Đăng nhập trang quản lý tên miền .id.vn, vào mục quản lý **Nameserver** và thay bằng hai nameserver của Cloudflare.
 
-![Nameserver do Cloudflare cung cấp](images/nameserver-cloudflare.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/9a2b26a3-3a5d-4520-b2f7-ee00e2f4e76d" />
 
-![Đổi nameserver tại nhà cung cấp tên miền id.vn](images/doi-nameserver-nha-cung-cap.png)
+Nameserver do Cloudflare cung cấp
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/8557eaff-1e05-4a4b-9d81-cbaa2af2cc22" />
+
+Đổi nameserver tại nhà cung cấp tên miền id.vn
 
 ### 4.3. Kiểm tra tên miền đã Active
 
 Quay lại Cloudflare bấm **Check nameservers now**, chờ trạng thái chuyển sang **Active**.
 
-![Tên miền ở trạng thái Active trên Cloudflare](images/ten-mien-active.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/87c3d8c7-291d-46e5-8701-878872a69ebd" />
+
+Tên miền ở trạng thái Active trên Cloudflare
 
 ---
 
@@ -317,9 +327,13 @@ Quay lại Cloudflare bấm **Check nameservers now**, chờ trạng thái chuy�
 
 Trên Cloudflare vào **Zero Trust** → **Networks** → **Tunnels** → **Create a tunnel** → chọn **Cloudflared** → đặt tên tunnel: `btl-web-nguyenhuudoan` → **Save tunnel**.
 
-![Truy cập Zero Trust và chọn Tunnels](images/zero-trust-tunnels.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/0c412561-ce3f-4c14-93e9-c65218da5206" />
 
-![Tạo Tunnel mới loại Cloudflared](images/tao-tunnel.png)
+Truy cập chọn Tunnels
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/da93a857-5f25-47cc-ad7c-3547898257e1" />
+
+Tạo Tunnel mới loại Cloudflared
 
 ### 5.2. Lấy Token của Tunnel
 
@@ -329,27 +343,29 @@ Trên Cloudflare vào **Zero Trust** → **Networks** → **Tunnels** → **Crea
 docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token <TUNNEL_TOKEN>
 ```
 
-Chỉ sao chép phần `<TUNNEL_TOKEN>` (chuỗi dài bắt đầu bằng `eyJ...`). Token này là thông tin bí mật, tuyệt đối không ghi trực tiếp vào tệp lưu trên GitHub.
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/99aa80ef-bae4-4078-a86a-349cddfc4eea" />
 
-![Màn hình lấy token Tunnel với môi trường Docker](images/lay-token-tunnel.png)
+Màn hình lấy token Tunnel với môi trường Docker
 
-### 5.3. Lưu token vào biến môi trường của phiên terminal (không dùng tệp)
+### 5.3. Lưu token vào biến môi trường của phiên terminal 
 
 Token được nạp vào biến môi trường của shell, tệp `docker-compose.yml` chỉ tham chiếu `${TUNNEL_TOKEN}`:
 
 ```bash
-export TUNNEL_TOKEN="dán_token_thật_vào_đây"
+export TUNNEL_TOKEN="eyJhIjoiYzgzMDA2N2M2YThlNmY0OTliMDY1NDJkNDViOGY3M2MiLCJ0IjoiZjI1NGViZTktOTJjYi00Zjc2LTkyYWItYmU3MjIyNjQ2MzlmIiwicyI6Ill6TXdPREZsWW1ZdFlUTTRNQzAwWldVekxXSXpaRGd0TkdKbU0yWmpOV0U1TURWbSJ9"
 echo ${#TUNNEL_TOKEN}
 ```
 
 Để token không mất khi mở lại terminal, ghi vào `~/.bashrc`:
 
 ```bash
-echo 'export TUNNEL_TOKEN="dán_token_thật_vào_đây"' >> ~/.bashrc
+echo 'export TUNNEL_TOKEN="eyJhIjoiYzgzMDA2N2M2YThlNmY0OTliMDY1NDJkNDViOGY3M2MiLCJ0IjoiZjI1NGViZTktOTJjYi00Zjc2LTkyYWItYmU3MjIyNjQ2MzlmIiwicyI6Ill6TXdPREZsWW1ZdFlUTTRNQzAwWldVekxXSXpaRGd0TkdKbU0yWmpOV0U1TURWbSJ9"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-![Nạp token Tunnel vào biến môi trường](images/nap-bien-moi-truong-token.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/e947362d-db19-4e41-b354-04f3376ab70b" />
+
+Nạp token Tunnel vào biến môi trường
 
 ### 5.4. Khai báo Public Hostname cho Website 1
 
@@ -365,7 +381,9 @@ Trong tunnel vừa tạo, mở thẻ **Public Hostname** → **Add a public host
 
 Bấm **Save hostname**.
 
-![Khai báo Public Hostname bai1 trỏ về nginx:80](images/public-hostname-bai1.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/90a5d2c7-1a76-44db-947e-e4cb9b53ec46" />
+
+Khai báo Public Hostname bai1 trỏ về nginx:80
 
 ### 5.5. Khai báo Public Hostname cho Website 2
 
@@ -381,17 +399,16 @@ Tiếp tục **Add a public hostname**:
 
 Bấm **Save hostname**.
 
-![Khai báo Public Hostname bai2 trỏ về nginx:80](images/public-hostname-bai2.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/f68bbb7a-4e8e-4e82-aa03-8729a9d64500" />
+
+Khai báo Public Hostname bai2 trỏ về nginx:80
 
 ### 5.6. Danh sách Public Hostname của Tunnel
 
-![Danh sách Public Hostname của Tunnel](images/danh-sach-public-hostname.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/c493f42c-9356-4c6e-aed8-47d58b028eda" />
 
-### 5.7. Kiểm tra bản ghi DNS được tạo tự động
+Danh sách Public Hostname của Tunnel
 
-Vào **DNS** → **Records**, kiểm tra có hai bản ghi CNAME `bai1` và `bai2` trỏ về `<tunnel-id>.cfargotunnel.com` ở trạng thái **Proxied**.
-
-![Bản ghi DNS CNAME bai1 và bai2 tự động tạo bởi Tunnel](images/ban-ghi-dns-cname.png)
 
 ---
 
@@ -497,7 +514,9 @@ Giải thích nhanh:
 
 - Tất cả cùng mạng `btl-net` nên gọi nhau bằng tên dịch vụ (ví dụ `nginx`, `nodered`, `mariadb`).
 
-![Nội dung tệp docker-compose.yml](images/noi-dung-docker-compose.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/6885bfce-07ce-42d3-b4ea-5a7dfbfd70e5" />
+
+Nội dung tệp docker-compose.yml
 
 Kiểm tra cú pháp tệp:
 
@@ -505,7 +524,9 @@ Kiểm tra cú pháp tệp:
 docker compose config --quiet && echo "docker-compose.yml hop le"
 ```
 
-![Kiểm tra cú pháp docker-compose.yml hợp lệ](images/kiem-tra-cu-phap-compose.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/1c2eea9a-b63c-4ccc-9fcb-381091354cfd" />
+
+Kiểm tra cú pháp docker-compose.yml hợp lệ
 
 ---
 
@@ -559,7 +580,9 @@ Giải thích:
 
 - Mỗi website có thư mục gốc `root` riêng nên hai website hoạt động độc lập.
 
-![Nội dung tệp cấu hình Nginx default.conf cho 02 virtual host](images/cau-hinh-nginx-virtual-host.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/e340711c-d8a0-4dce-a050-5355dbf6390a" />
+
+Nội dung tệp cấu hình Nginx default.conf cho 02 virtual host
 
 ---
 
@@ -637,12 +660,13 @@ nano nginx/html/bai1/index.html
 </body>
 </html>
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/af695fed-f32d-44e1-b9cd-58de38650e56" />
 
-![Mã nguồn trang index.html của Website 1](images/ma-nguon-website-1.png)
+Mã nguồn trang index.html của Website 1
 
 ### 8.2. Website 2 - bai2.huudoank59kmt.id.vn (bản dùng cho Bài tập 1)
 
-Ở Bài tập 1, Website 2 là trang tĩnh hiển thị thông tin sinh viên. Trang này sẽ được nâng cấp để gọi API ở Bài tập 2.
+Ở Bài tập 1, Website 2 là trang tĩnh hiển thị thông tin sinh viên. 
 
 ```bash
 nano nginx/html/bai2/index.html
@@ -708,7 +732,9 @@ nano nginx/html/bai2/index.html
 </html>
 ```
 
-![Mã nguồn trang index.html của Website 2](images/ma-nguon-website-2.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/93c826ae-f5e6-446a-a09b-3bae272a6197" />
+
+Mã nguồn trang index.html của Website 2
 
 ### 8.3. Kiểm tra cây thư mục sau khi viết xong
 
@@ -716,7 +742,9 @@ nano nginx/html/bai2/index.html
 tree -L 4
 ```
 
-![Cây thư mục dự án sau khi viết mã nguồn hai website](images/cay-thu-muc-sau-khi-viet-ma.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/97c61d11-310c-4230-bfac-03d2f5d2d62f" />
+
+Cây thư mục dự án sau khi viết mã nguồn hai website
 
 ---
 
@@ -735,16 +763,18 @@ Kết quả phải là một số lớn hơn 0 (độ dài token).
 ```bash
 docker compose pull
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/427c2cef-ea67-42bd-b93a-a2a071be6d36" />
 
-![Tải các image Docker về máy bằng docker compose pull](images/docker-compose-pull.png)
+Tải các image Docker về máy bằng docker compose pull
 
 ### 9.3. Khởi chạy các dịch vụ
 
 ```bash
 docker compose up -d
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/1c04b171-cec4-4de5-8fab-eb024853f54d" />
 
-![Khởi chạy 5 dịch vụ bằng docker compose up -d](images/docker-compose-up.png)
+Khởi chạy 5 dịch vụ bằng docker compose up -d
 
 ### 9.4. Kiểm tra trạng thái container
 
@@ -755,7 +785,9 @@ docker ps
 
 Cả 5 container `nginx`, `nodered`, `mariadb`, `phpmyadmin`, `cloudflared` phải ở trạng thái `Up`.
 
-![Trạng thái 5 container đang chạy](images/docker-compose-ps.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/41cac5ff-290d-4d4e-abcc-bbed9899e3d9" />
+
+Trạng thái 5 container đang chạy
 
 ### 9.5. Kiểm tra log của Cloudflare Tunnel
 
@@ -765,7 +797,9 @@ docker logs cloudflared --tail 30
 
 Log hiển thị dòng `Registered tunnel connection` nghĩa là Tunnel đã kết nối thành công.
 
-![Log cloudflared báo Registered tunnel connection](images/log-cloudflared.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/d99fefc5-4325-44a8-92f2-0626f254f397" />
+
+Log cloudflared báo Registered tunnel connection
 
 ### 9.6. Kiểm tra cấu hình Nginx
 
@@ -774,11 +808,10 @@ docker exec nginx nginx -t
 docker logs nginx --tail 20
 ```
 
-![Kiểm tra cú pháp cấu hình Nginx bằng nginx -t](images/nginx-test-cau-hinh.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/1295b746-3765-4f9b-bd99-d93961d8b45a" />
 
-Trạng thái Tunnel trên Cloudflare chuyển sang **Healthy**:
+Kiểm tra cú pháp cấu hình Nginx bằng nginx -t
 
-![Tunnel ở trạng thái Healthy trên Cloudflare](images/tunnel-healthy.png)
 
 ---
 
@@ -791,13 +824,17 @@ curl -I -H "Host: bai1.huudoank59kmt.id.vn" http://localhost
 curl -I -H "Host: bai2.huudoank59kmt.id.vn" http://localhost
 ```
 
-![Kiểm tra Nginx bằng curl với hai Host khác nhau](images/curl-kiem-tra-nginx.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/720f8cfe-0480-4945-b649-0ab9b995f6d8" />
+
+Kiểm tra Nginx bằng curl với hai Host khác nhau
 
 ### 10.2. Kiểm tra Node-RED
 
 Mở trình duyệt trên Windows, truy cập: `http://localhost:1880`
 
-![Giao diện Node-RED chạy ở cổng 1880](images/giao-dien-nodered.png)
+<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/3f3e7e6b-4e46-472c-8f87-06008fe7f2ce" />
+
+Giao diện Node-RED chạy ở cổng 1880
 
 ### 10.3. Kiểm tra phpMyAdmin
 
@@ -809,9 +846,13 @@ Truy cập: `http://localhost:8080`, đăng nhập với:
 
 - **Mật khẩu:** Doan@K59KTP
 
-![Trang đăng nhập phpMyAdmin](images/dang-nhap-phpmyadmin.png)
+<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/23aeca5c-bde9-4ff8-9e31-e9eebea66b25" />
 
-![Giao diện phpMyAdmin kết nối MariaDB thành công](images/phpmyadmin-thanh-cong.png)
+Trang đăng nhập phpMyAdmin
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/0fdaed34-100d-43d1-9d0d-9a9cfdded892" />
+
+Giao diện phpMyAdmin kết nối MariaDB thành công
 
 ### 10.4. Kiểm tra MariaDB bằng dòng lệnh
 
@@ -819,7 +860,9 @@ Truy cập: `http://localhost:8080`, đăng nhập với:
 docker exec -it mariadb mariadb -uroot -p"Doan@K59KTP" -e "SHOW DATABASES;"
 ```
 
-![Kiểm tra MariaDB bằng lệnh SHOW DATABASES](images/kiem-tra-mariadb.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/90230308-f179-408f-8fcf-1c96122cfd70" />
+
+Kiểm tra MariaDB bằng lệnh SHOW DATABASES
 
 ---
 
@@ -829,25 +872,21 @@ docker exec -it mariadb mariadb -uroot -p"Doan@K59KTP" -e "SHOW DATABASES;"
 
 Truy cập `https://bai1.huudoank59kmt.id.vn` từ trình duyệt.
 
-![Website 1 truy cập qua tên miền bai1.huudoank59kmt.id.vn](images/ket-qua-website-1.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/9ff19fff-257b-462b-95b7-206021bff823" />
+
+Website 1 truy cập qua tên miền bai1.huudoank59kmt.id.vn
 
 ### 11.2. Website 2
 
 Truy cập `https://bai2.huudoank59kmt.id.vn` từ trình duyệt.
 
-![Website 2 truy cập qua tên miền bai2.huudoank59kmt.id.vn](images/ket-qua-website-2.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/24ff5156-e9e7-4711-8961-85cabae01f89" />
 
-### 11.3. Kiểm tra chứng chỉ HTTPS
+Website 2 truy cập qua tên miền bai2.huudoank59kmt.id.vn
 
-Bấm vào biểu tượng ổ khóa cạnh thanh địa chỉ để xác nhận kết nối an toàn (chứng chỉ do Cloudflare cấp).
-
-![Kiểm tra chứng chỉ HTTPS của tên miền](images/kiem-tra-chung-chi-https.png)
-
-### 11.4. Truy cập từ thiết bị khác (điện thoại, dùng mạng 4G)
+### 11.3. Truy cập từ thiết bị khác (điện thoại, dùng mạng 4G)
 
 Mở hai tên miền trên điện thoại dùng dữ liệu di động để chứng minh website đã được công khai ra Internet.
-
-![Truy cập website từ điện thoại bằng mạng di động](images/truy-cap-tu-dien-thoai.png)
 
 ---
 
@@ -895,7 +934,7 @@ Mở hai tên miền trên điện thoại dùng dữ liệu di động để ch
 
 ---
 
-# BÀI TẬP 2: XÂY DỰNG VÀ TÍCH HỢP DỊCH VỤ API (KẾ THỪA HẠ TẦNG BÀI TẬP 1)
+# BÀI TẬP 2: XÂY DỰNG VÀ TÍCH HỢP DỊCH VỤ API 
 
 ---
 
@@ -908,7 +947,9 @@ cd ~/BTL_Web_NguyenHuuDoan
 docker compose ps
 ```
 
-![Kiểm tra các container kế thừa từ Bài tập 1 vẫn hoạt động](images/kiem-tra-ha-tang-ke-thua.png)
+<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/0f2294f9-d323-4449-bf40-c65040ec42c5" />
+
+Kiểm tra các container kế thừa từ Bài tập 1 vẫn hoạt động
 
 ---
 
@@ -916,7 +957,9 @@ docker compose ps
 
 Mở trình duyệt, truy cập `http://localhost:1880`. Giao diện soạn thảo flow của Node-RED hiển thị với một tab **Flow 1** mặc định.
 
-![Giao diện soạn thảo flow Node-RED](images/nodered-giao-dien-editor.png)
+<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/ad604429-c3f5-448d-8a51-543236a9f756" />
+
+Giao diện soạn thảo flow Node-RED
 
 ---
 
@@ -928,7 +971,7 @@ Flow gồm 3 node nối tiếp nhau: **http in** → **function** → **http res
 
 Bấm dấu **+** ở thanh tab để thêm flow mới, nhấp đúp vào tab, đặt tên `API tacke`.
 
-![Tạo tab flow mới có tên API tacke](images/nodered-tao-tab-flow.png)
+Tạo tab flow mới có tên API tacke
 
 ### 3.2. Thêm node http in
 
@@ -942,9 +985,9 @@ Kéo node **http in** (nhóm *network*) vào vùng làm việc, nhấp đúp đ�
 
 Bấm **Done**.
 
-![Kéo node http in vào vùng làm việc](images/nodered-keo-node-http-in.png)
+<img width="1910" height="1078" alt="image" src="https://github.com/user-attachments/assets/4870b6ba-f97a-4039-93bc-941189c08243" />
 
-![Cấu hình node http in với method GET và URL /api/tacke](images/nodered-cau-hinh-http-in.png)
+Cấu hình node http in với method GET và URL /api/tacke
 
 ### 3.3. Thêm node function
 
@@ -952,9 +995,11 @@ Kéo node **function** (nhóm *function*) vào vùng làm việc, nhấp đúp �
 
 - **Name:** `Xử lý danh sách sinh viên`
 
-- Thẻ **On Message**: dán mã ở mục 4.
+- Thẻ **On Message**: dán mã
 
-![Kéo node function vào vùng làm việc](images/nodered-keo-node-function.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/31646796-62ed-404e-95b4-56e88d595c32" />
+
+Kéo node function vào vùng làm việc và viết code
 
 ### 3.4. Thêm node http response
 
@@ -964,15 +1009,18 @@ Kéo node **http response** (nhóm *network*) vào vùng làm việc, nhấp đ�
 
 - **Status code:** để trống (dùng `msg.statusCode` từ node function)
 
-- **Headers:** thêm `Content-Type` = `application/json; charset=utf-8`
 
-![Cấu hình node http response trả về JSON](images/nodered-cau-hinh-http-response.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/a002253b-3a60-4c9d-95a9-2e16ac0e5ea1" />
+
+Cấu hình node http response trả về JSON
 
 ### 3.5. Nối dây các node
 
 Nối đầu ra của **http in** vào đầu vào của **function**, nối đầu ra của **function** vào đầu vào của **http response**.
 
-![Flow hoàn chỉnh gồm http in, function và http response](images/nodered-flow-hoan-chinh.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/7a8021e6-aa05-42d9-94c8-1264437af19d" />
+
+Flow hoàn chỉnh gồm http in, function và http response
 
 ---
 
@@ -1063,8 +1111,6 @@ msg.payload = {
 return msg;
 ```
 
-![Mã nguồn thuật toán trong node function](images/nodered-ma-nguon-function.png)
-
 ---
 
 ## BƯỚC 5: DEPLOY VÀ KIỂM THỬ API TRỰC TIẾP TẠI NODE-RED
@@ -1073,13 +1119,13 @@ return msg;
 
 Bấm nút **Deploy** màu đỏ ở góc trên bên phải của Node-RED.
 
-![Deploy flow thành công trên Node-RED](images/nodered-deploy-flow.png)
-
 ### 5.2. Gọi thử API bằng trình duyệt
 
 Truy cập `http://localhost:1880/api/tacke`.
 
-![Kết quả JSON của API khi gọi trực tiếp cổng 1880](images/api-test-truc-tiep-1880.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/a09d3f31-aff0-4ecf-bd2a-b6609dbbf17a" />
+
+Kết quả JSON của API khi gọi trực tiếp cổng 1880
 
 ### 5.3. Gọi thử API bằng curl và các tham số
 
@@ -1090,7 +1136,9 @@ curl -s "http://localhost:1880/api/tacke?min=1000000"
 curl -s "http://localhost:1880/api/tacke?min=999999999"
 ```
 
-![Kiểm thử API bằng curl với các tham số sort và min](images/api-test-curl-tham-so.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/67277a9d-46c8-480a-87e3-4c4d3764bb6f" />
+
+Kiểm thử API bằng curl với các tham số sort và min
 
 ### 5.4. Dạng JSON phản hồi
 
@@ -1126,7 +1174,6 @@ curl -s "http://localhost:1880/api/tacke?min=999999999"
 
 Vào menu **☰** → **Export** → chọn **current flow** → định dạng **JSON** → **Copy to clipboard**.
 
-![Xuất flow Node-RED ra định dạng JSON](images/nodered-export-flow.png)
 
 ### 6.2. Lưu thành tệp trong dự án
 
@@ -1189,7 +1236,9 @@ Dán nội dung đã xuất (hoặc dùng nội dung mẫu bên dưới, có th�
 ]
 ```
 
-![Tệp flows_tacke.json được lưu trong thư mục nodered của dự án](images/luu-tep-flows-json.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/94815e34-18da-48c6-8cd1-2c2d34d477ec" />
+
+Tệp flows_tacke.json được lưu trong thư mục nodered của dự án
 
 ---
 
@@ -1209,40 +1258,7 @@ Dán nội dung đã xuất (hoặc dùng nội dung mẫu bên dưới, có th�
 nano nginx/conf.d/default.conf
 ```
 
-Nội dung đầy đủ sau khi thêm `location /api/` cho Website 2:
-
 ```nginx
-# Website 1: bai1.huudoank59kmt.id.vn
-server {
-    listen 80 default_server;
-    server_name bai1.huudoank59kmt.id.vn;
-
-    root /usr/share/nginx/html/bai1;
-    index index.html;
-
-    access_log /var/log/nginx/bai1.access.log;
-    error_log  /var/log/nginx/bai1.error.log;
-
-    location / {
-        try_files $uri $uri/ =404;
-    }
-}
-
-# Website 2: bai2.huudoank59kmt.id.vn (có reverse proxy tới Node-RED)
-server {
-    listen 80;
-    server_name bai2.huudoank59kmt.id.vn;
-
-    root /usr/share/nginx/html/bai2;
-    index index.html;
-
-    access_log /var/log/nginx/bai2.access.log;
-    error_log  /var/log/nginx/bai2.error.log;
-
-    location / {
-        try_files $uri $uri/ =404;
-    }
-
     # Định tuyến API tới Node-RED
     location /api/ {
         proxy_pass http://nodered:1880;
@@ -1261,7 +1277,9 @@ server {
 }
 ```
 
-![Nội dung tệp cấu hình Nginx có location /api/ và proxy_pass](images/nginx-cau-hinh-proxy-pass.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/3ca444cd-bb27-4213-9445-b09e96452513" />
+
+Nội dung tệp cấu hình Nginx có location /api/ và proxy_pass
 
 ### 7.3. Kiểm tra cú pháp và nạp lại cấu hình
 
@@ -1270,17 +1288,10 @@ docker exec nginx nginx -t
 docker exec nginx nginx -s reload
 ```
 
-![Kiểm tra cú pháp và reload cấu hình Nginx](images/nginx-test-va-reload.png)
+<img width="1910" height="1078" alt="image" src="https://github.com/user-attachments/assets/83dca8f0-0051-40cb-b0d0-59a242a31200" />
 
-### 7.4. Kiểm tra định tuyến cục bộ qua Nginx
+Kiểm tra cú pháp và reload cấu hình Nginx
 
-```bash
-curl -s -H "Host: bai2.huudoank59kmt.id.vn" http://localhost/api/tacke
-```
-
-![Gọi API thông qua Nginx reverse proxy bằng curl](images/curl-api-qua-nginx.png)
-
----
 
 ## BƯỚC 8: KIỂM THỬ API QUA TÊN MIỀN THẬT
 
@@ -1292,11 +1303,17 @@ Mở trình duyệt, truy cập:
 
 - `https://bai2.huudoank59kmt.id.vn/api/tacke?min=1000000`
 
-![Kết quả JSON của API qua tên miền thật](images/api-qua-ten-mien-that.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/00deee00-166d-46f4-8180-7753287be9fd" />
 
-![Kết quả API với tham số sort=asc qua tên miền thật](images/api-ten-mien-sort-asc.png)
+Kết quả JSON của API qua tên miền thật
 
-![Kết quả API với tham số min=1000000 qua tên miền thật](images/api-ten-mien-loc-min.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/be1b5408-4871-4b20-b497-bffb6e8bc06c" />
+
+Kết quả API với tham số sort=asc qua tên miền thật
+
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/649c4a04-6681-4717-bb88-7ed7cea9dd62" />
+
+Kết quả API với tham số min=1000000 qua tên miền thật
 
 ---
 
@@ -1567,7 +1584,9 @@ nano nginx/html/bai2/index.html
 </html>
 ```
 
-![Mã nguồn trang index.html của Website 2 tích hợp fetch API](images/ma-nguon-website-2-fetch-api.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/8d889c87-8622-4630-aa16-61cc163941ef" />
+
+Mã nguồn trang index.html của Website 2 tích hợp fetch API
 
 ### 9.3. Giải thích đoạn mã JavaScript chính
 
@@ -1587,100 +1606,51 @@ nano nginx/html/bai2/index.html
 
 Truy cập `https://bai2.huudoank59kmt.id.vn`, bấm `Ctrl + F5` để tải lại trang không dùng bộ nhớ đệm.
 
-![Website 2 hiển thị dữ liệu API trên tên miền thật](images/website-2-hien-thi-du-lieu-api.png)
+<img width="1902" height="1078" alt="image" src="https://github.com/user-attachments/assets/6f23b4b0-b13a-405f-ba90-589f58ad8cd6" />
+
+Website 2 hiển thị dữ liệu API trên tên miền thật
 
 ### 10.2. Thử đổi thứ tự sắp xếp
 
 Chọn **Tăng dần** và bấm **Gọi API**.
 
-![Kết quả sau khi chọn sắp xếp tăng dần](images/website-2-sap-xep-tang-dan.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/75125186-4310-436d-b3fe-d103b0d21d04" />
+
+
+Kết quả sau khi chọn sắp xếp tăng dần
 
 ### 10.3. Thử lọc theo mức tiền tối thiểu
 
 Nhập `1000000` vào ô **Mức money tối thiểu** và bấm **Gọi API**.
 
-![Kết quả sau khi lọc money tối thiểu 1000000](images/website-2-loc-money-toi-thieu.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/2eac5359-6718-4eb1-80c9-0f24c0ccea3d" />
+
+Kết quả sau khi lọc money tối thiểu 1000000
 
 ### 10.4. Thử trường hợp không có dữ liệu
 
 Nhập `999999999` và bấm **Gọi API**, trang hiển thị thông báo API trả `ok = 0`.
 
-![Kết quả khi không có sinh viên thỏa điều kiện lọc](images/website-2-truong-hop-khong-co-du-lieu.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/59d52acd-2c09-41b3-9dd5-bf8c2b3cb87c" />
+
+Kết quả khi không có sinh viên thỏa điều kiện lọc
 
 ### 10.5. Kiểm chứng bằng DevTools (không có lỗi CORS và Mixed Content)
 
 Nhấn `F12` → thẻ **Network** → lọc **Fetch/XHR** → chọn yêu cầu `tacke`. Yêu cầu có trạng thái `200` và địa chỉ bắt đầu bằng `https://bai2.huudoank59kmt.id.vn/api/tacke`.
 
-![Thẻ Network trong DevTools thấy yêu cầu tacke trạng thái 200](images/devtools-network-tacke-200.png)
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/a684d986-ca5d-4460-819f-b81282bfd8b3" />
 
-![Thẻ Console trong DevTools không có lỗi CORS hoặc Mixed Content](images/devtools-console-khong-loi.png)
+Thẻ Network trong DevTools thấy yêu cầu tacke trạng thái 200
 
 ### 10.6. Xem log truy cập của Nginx
 
 ```bash
 docker exec nginx tail -n 10 /var/log/nginx/bai2.access.log
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/43f7f639-1e53-498a-8f48-0482be7adaba" />
 
-![Log truy cập Nginx ghi nhận các yêu cầu GET /api/tacke](images/nginx-access-log-api.png)
-
----
-
-## BƯỚC 11: ĐẨY MÃ NGUỒN VÀ BÁO CÁO LÊN GITHUB
-
-### 11.1. Tạo kho lưu trữ công khai trên GitHub
-
-Đăng nhập GitHub → **New repository**:
-
-- **Repository name:** `BTL_Web_NguyenHuuDoan`
-
-- **Visibility:** `Public`
-
-- Không tích chọn tạo sẵn README, không chọn .gitignore, không chọn license.
-
-Bấm **Create repository**.
-
-![Tạo kho lưu trữ công khai BTL_Web_NguyenHuuDoan trên GitHub](images/github-tao-repository.png)
-
-### 11.2. Cấu hình thông tin Git
-
-```bash
-git config --global user.name "Nguyễn Hữu Doan"
-git config --global user.email "email_cua_ban@example.com"
-```
-
-### 11.3. Kiểm tra token Tunnel không nằm trong tệp nào của dự án
-
-```bash
-cd ~/BTL_Web_NguyenHuuDoan
-grep -rn "eyJ" . || echo "Khong co token trong ma nguon"
-```
-
-![Kiểm tra không còn token Tunnel trong mã nguồn](images/kiem-tra-khong-lo-token.png)
-
-### 11.4. Khởi tạo kho Git, commit và đẩy lên GitHub
-
-```bash
-git init
-git add .
-git commit -m "BTL Lap trinh web - Nguyen Huu Doan - K235480106008"
-git branch -M main
-git remote add origin https://github.com/<ten-tai-khoan-github>/BTL_Web_NguyenHuuDoan.git
-git push -u origin main
-```
-
-Khi được hỏi mật khẩu, nhập **Personal Access Token** của GitHub (Settings → Developer settings → Personal access tokens).
-
-![Khởi tạo Git và commit mã nguồn](images/git-init-commit.png)
-
-![Đẩy mã nguồn lên GitHub bằng git push](images/git-push-github.png)
-
-### 11.5. Kiểm tra kho lưu trữ trên GitHub
-
-Kho lưu trữ có đủ: `docker-compose.yml`, thư mục `nginx`, `nodered`, `images` và `README.md`.
-
-![Kho lưu trữ GitHub ở chế độ Public chứa đầy đủ mã nguồn](images/github-repository-public.png)
-
-![README.md hiển thị đúng hình ảnh trên GitHub](images/github-readme-hien-thi-anh.png)
+Log truy cập Nginx ghi nhận các yêu cầu GET /api/tacke
 
 ---
 
@@ -1730,18 +1700,3 @@ Kho lưu trữ có đủ: `docker-compose.yml`, thư mục `nginx`, `nodered`, `
 
 ---
 
-# KẾT LUẬN CHUNG
-
-Qua Bài tập lớn, em đã nắm được quy trình hoàn chỉnh triển khai một hệ thống web thực tế: dựng môi trường Linux bằng WSL, container hóa các dịch vụ bằng Docker Compose, cấu hình Nginx chạy nhiều website theo tên miền, xây dựng API bằng Node-RED, tích hợp frontend bằng JavaScript và công khai ra Internet bằng Cloudflare Tunnel với tên miền thật.
-
-Hệ thống sau khi hoàn thành:
-
-- Website 1: https://bai1.huudoank59kmt.id.vn
-
-- Website 2: https://bai2.huudoank59kmt.id.vn
-
-- API: https://bai2.huudoank59kmt.id.vn/api/tacke
-
----
-
-**Sinh viên thực hiện:** Nguyễn Hữu Doan - MSSV: K235480106008 - Lớp: K59.KTP
